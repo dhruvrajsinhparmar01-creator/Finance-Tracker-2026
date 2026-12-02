@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Expense Prediction | Finance Tracker</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+
+<div class="main-content">
+
+
+<div class="prediction-container">
+
+    <h1>🤖 AI Expense Prediction</h1>
+
+    <p>Predict Your Next Month Expenses Using Machine Learning</p>
+
+
+    <!-- Prediction Result -->
+
+    {% if Prediction is not none %}
+
+    <div class="prediction-card">
+
+        <h3>Predicted Next Month Expense</h3>
+
+        <h1>₹{{ "%.2f"|format(Prediction) }}</h1>
+
+        <p>Based on your previous monthly expenses.</p>
+
+    </div>
+
+    {% else %}
+
+    <div class="prediction-card">
+
+        <h3>Insufficient Data</h3>
+
+        <p>
+            At least 3 months of expense data is required
+            for prediction.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Actual vs Predicted Chart -->
+
+    <div class="prediction-card">
+
+        <h2>📊 Actual vs Predicted Expense</h2>
+
+        <canvas id="expenseChart"></canvas>
+
+    </div>
+    <!-- AI Financial Advice -->
+
+<div class="prediction-card advice-card">
+
+    <h2>💡 AI Financial Advice</h2>
+
+    <p>Smart suggestions based on your spending habits.</p>
+
+    {% for advice in Financial_Advice %}
+
+    <div class="advice-item">
+        <span>✨</span>
+        <p>{{ advice }}</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+    <!-- Previous Monthly Expenses -->
+
+    <h2>Previous Monthly Expenses</h2>
+
+    <table>
+
+        <tr>
+            <th>Month</th>
+            <th>Expense</th>
+        </tr>
+
+        {% for row in Monthly_Expenses %}
+
+        <tr>
+
+            <td>{{ row[0] }}</td>
+
+            <td>₹{{ "%.2f"|format(row[1]) }}</td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="2">No Expense Data Found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <!-- Back Button -->
+
+    <br><br>
+
+    <a href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+</div>
+
+<!-- Chart JavaScript -->
+<script>
+
+const labels = {{ Chart_Labels | tojson }};
+const expenses = {{ Chart_Expenses | tojson }};
+
+const lastIndex = expenses.length - 1;
+
+const ctx = document.getElementById('expenseChart');
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+
+            label: 'Actual vs Predicted Expense',
+
+            data: expenses,
+
+            borderColor: '#10b981',
+
+            backgroundColor: '#10b981',
+
+            borderWidth: 3,
+
+            tension: 0.3,
+
+            pointRadius: 7,
+
+            pointBackgroundColor: expenses.map((value, index) =>
+                index === lastIndex ? '#f59e0b' : '#10b981'
+            ),
+
+            pointBorderColor: '#ffffff',
+
+            pointStyle: expenses.map((value, index) =>
+                index === lastIndex ? 'rectRot' : 'circle'
+            )
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+                    color: 'white'
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+                ticks: {
+                    color: 'white'
+                },
+                grid: {
+                    color: '#344054'
+                }
+            },
+
+            y: {
+                beginAtZero: true,
+
+                ticks: {
+                    color: 'white',
+                    callback: value => '₹' + value
+                },
+
+                grid: {
+                    color: '#344054'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+</body>
+
+</html>

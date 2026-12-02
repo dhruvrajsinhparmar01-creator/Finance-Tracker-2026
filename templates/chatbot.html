@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FinBot - Customer Support</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <div class="chatbot-container">
+
+        <!-- CHAT HEADER -->
+
+        <div class="chatbot-header">
+
+            <div class="bot-avatar">🤖</div>
+
+            <div>
+                <h2>FinBot</h2>
+                <p>Finance Tracker Assistant • Online</p>
+            </div>
+
+        </div>
+
+        <!-- CHAT MESSAGES -->
+
+        <div class="chatbot-messages" id="chatMessages">
+
+            <div class="bot-message">
+
+                <div class="message-avatar">🤖</div>
+
+                <div class="message-content">
+                    Hello! Welcome to Finance Tracker. 👋
+                    <br><br>
+                    I'm FinBot, your personal finance assistant.
+                    <br>
+                    How can I help you today?
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK QUESTIONS -->
+
+        <div class="quick-questions">
+
+            <button type="button" onclick="sendQuickMessage('How can I add a transaction?')">
+                Add Transaction
+            </button>
+
+            <button type="button" onclick="sendQuickMessage('How can I set a budget?')">
+                Set Budget
+            </button>
+
+            <button type="button" onclick="sendQuickMessage('How can I view monthly reports?')">
+                Monthly Report
+            </button>
+
+            <button type="button" onclick="sendQuickMessage('How can I update a transaction?')">
+                Update Transaction
+            </button>
+
+            <button type="button" onclick="sendQuickMessage('How can I delete a transaction?')">
+                Delete Transaction
+            </button>
+
+            <button type="button" onclick="sendQuickMessage('Customer Support')">
+                Customer Support
+            </button>
+
+        </div>
+
+        <!-- MESSAGE INPUT -->
+
+        <form class="chatbot-input-area" onsubmit="sendMessage(event)">
+
+            <input
+                type="text"
+                id="userMessage"
+                placeholder="Type your message here..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">➤</button>
+
+        </form>
+
+        <!-- BACK BUTTON -->
+
+        <div class="chatbot-back">
+            <a href="{{ url_for('settings') }}">
+                ← Back to Settings
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ADD MESSAGE TO CHAT
+
+function addMessage(message, sender) {
+
+    const chatMessages = document.getElementById('chatMessages');
+
+    const messageDiv = document.createElement('div');
+
+    messageDiv.className = sender === 'user'
+        ? 'user-message'
+        : 'bot-message';
+
+    const avatarDiv = document.createElement('div');
+
+    avatarDiv.className = 'message-avatar';
+
+    avatarDiv.textContent = sender === 'user' ? '👤' : '🤖';
+
+    const contentDiv = document.createElement('div');
+
+    contentDiv.className = 'message-content';
+
+    // Safe text rendering with clickable support email
+
+    const escapedMessage = message
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    contentDiv.innerHTML = escapedMessage
+        .replace(
+            /FinanceTracker@gmail\.com/gi,
+            '<a href="mailto:FinanceTracker@gmail.com" style="color:#10b981;font-weight:bold;">FinanceTracker@gmail.com</a>'
+        )
+        .replace(/\n/g, '<br>');
+
+    messageDiv.appendChild(avatarDiv);
+
+    messageDiv.appendChild(contentDiv);
+
+    chatMessages.appendChild(messageDiv);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+}
+
+
+// SEND MESSAGE
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    const input = document.getElementById('userMessage');
+
+    const message = input.value.trim();
+
+    if (message === '') return;
+
+    addMessage(message, 'user');
+
+    input.value = '';
+
+    getBotResponse(message);
+
+}
+
+
+// QUICK QUESTIONS
+
+function sendQuickMessage(message) {
+
+    addMessage(message, 'user');
+
+    getBotResponse(message);
+
+}
+
+
+// GET BOT RESPONSE FROM FLASK
+
+function getBotResponse(message) {
+
+    fetch("{{ url_for('chatbot_response') }}", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            message: message
+        })
+
+    })
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Server error");
+        }
+
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        addMessage(data.reply, 'bot');
+
+    })
+
+    .catch(error => {
+
+        addMessage(
+            "Sorry! Something went wrong. Please try again.",
+            'bot'
+        );
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

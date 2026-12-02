@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Transaction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <div class="edit-transaction-card">
+
+            <h1>Update Transaction</h1>
+            <p class="edit-subtitle">Edit your transaction details</p>
+
+            <form method="POST">
+
+                <label>Transaction Type</label>
+                <select name="Transaction_Type" required>
+                    <option value="Income"
+                        {% if transaction[1] == 'Income' %}selected{% endif %}>
+                        Income
+                    </option>
+
+                    <option value="Expense"
+                        {% if transaction[1] == 'Expense' %}selected{% endif %}>
+                        Expense
+                    </option>
+                </select>
+
+                <label>Amount (₹)</label>
+                <input type="number"
+                       name="Amount"
+                       value="{{ transaction[2] }}"
+                       min="0.01"
+                       step="0.01"
+                       required>
+
+                <label>Category</label>
+                <input type="text"
+                       name="Category"
+                       value="{{ transaction[3] }}"
+                       required>
+
+                <label>Description</label>
+                <textarea name="Description"
+                          rows="3">{{ transaction[4] or '' }}</textarea>
+
+                <label>Transaction Date</label>
+                <input type="date"
+                       name="Transaction_Date"
+                       value="{{ transaction[5].strftime('%Y-%m-%d') }}"
+                       required>
+
+                <div class="edit-transaction-buttons">
+
+                    <button type="submit" class="update-transaction-btn">
+                        Update Transaction
+                    </button>
+
+                    <a href="{{ url_for('Transaction_history') }}"
+                       class="cancel-transaction-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

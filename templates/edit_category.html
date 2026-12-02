@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Edit Category</title>
+        <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    </head>
+    <body>
+        <div class="main-content">
+            <h1>Edit Category</h1>
+            <form method="POST">
+                <label>Category Name</label>
+                <input type="text"
+                name="Category_Name"
+                value="{{Category[1]}}"
+                required>
+                <label>Category type</label>
+                <input type="text"
+                value="{{Category[2]}}"
+                readonly>
+                <button type="submit">Update Category</button>
+                <a href="{{url_for('categories')}}">
+                    <button type="button">Cancel</button></a>
+            </form>
+        </div>
+    </body>
+</html>

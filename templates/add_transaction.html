@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add trasactions</title>
+        <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+
+    </head>
+    <body>
+    
+     <div class="main-content">
+            <h1>Add Transaction</h1>
+        <form method="POST" action="/add_transaction">
+            <label>Transactions type</label>
+            <select name="Transaction_type" id="Transaction_type" required>
+                <option value="">Select type</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+            <label>Amount</label>
+            <input type="number" name="Amount" step="0.01" min="0.01" required>
+            <label>Category</label>
+            <select name="Category" id="Category" required>
+                <option value="">Select Category</option>
+            </select>
+            <label>Description</label>
+            <div class="form-group">
+
+    
+
+    <textarea
+        name="Description"
+        id="Description"
+        placeholder="Enter transaction description..."
+        ></textarea>
+
+    
+
+</div>
+            <label>Date</label>
+            <input type="date" name="Transaction_Date" required>
+            <button type="submit">Add Transactions</button>
+</form>
+<div class="settings-back">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+        </div>
+        <script>
+    const Categories = {{ Categories | tojson }};
+
+    const Transaction_Type = document.getElementById('Transaction_type');
+    const Category = document.getElementById('Category');
+
+    Transaction_Type.addEventListener('change', function() {
+
+        Category.innerHTML = '<option value="">Select Category</option>';
+
+        Categories.forEach(function(item) {
+
+            if (item[1] === Transaction_Type.value) {
+                const option = document.createElement('option');
+
+                option.value = item[0];
+                option.textContent = item[0];
+
+                Category.appendChild(option);
+            }
+
+        });
+
+    });
+</script>
+<script>
+
+async function suggestCategory() {
+
+    const Description = document.getElementById('Description').value.trim();
+
+    const Message = document.getElementById('category-message');
+
+    const CategoryDropdown = document.getElementById('Category');
+
+    if (Description === "") {
+        Message.innerText = "Please enter transaction description!";
+        return;
+    }
+
+    Message.innerText = "🤖 Predicting category...";
+
+    try {
+
+        const response = await fetch('/predict_category', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                description: Description
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            Message.innerText = data.error || "Prediction failed!";
+            return;
+        }
+
+        const Predicted_Category = data.category;
+
+        let Found = false;
+
+        for (let option of CategoryDropdown.options) {
+
+            if (
+                option.text.trim().toLowerCase() === Predicted_Category.toLowerCase() ||
+                option.value.trim().toLowerCase() === Predicted_Category.toLowerCase()
+            ) {
+
+                CategoryDropdown.value = option.value;
+                Found = true;
+                break;
+
+            }
+
+        }
+
+        if (Found) {
+
+            Message.innerText = "✅ Suggested Category: " + Predicted_Category;
+
+        } else {
+
+            Message.innerText = "⚠️ " + Predicted_Category +
+                " predicted, but this category is not available in your dropdown.";
+
+        }
+
+    } catch (error) {
+
+        Message.innerText = "Something went wrong!";
+
+        console.error(error);
+
+    }
+
+}
+
+</script>
+    </body>
+</html>

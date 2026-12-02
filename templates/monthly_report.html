@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content monthly-report-page">
+
+    <h1>Monthly Financial Report-{{ calendar.month_name[Selected_Month] }} {{ Selected_Year }}</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>💰 Monthly Income</h3>
+            <h2>₹{{ Monthly_Income }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>💸 Monthly Expense</h3>
+            <h2>₹{{ Monthly_Expense }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🏦 Monthly Saving</h3>
+            <h2>₹{{ Monthly_Saving }}</h2>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h2>Monthly Income vs Expense</h2>
+
+        <div class="chart-box">
+            <canvas id="MonthlyChart"></canvas>
+        </div>
+
+    </div>
+    <div class="settings-back">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const monthlyMonthLabels = {{ Month_Labels | tojson }};
+    const monthlyIncomeData = {{ Income_Data | tojson }};
+    const monthlyExpenseData = {{ Expense_Data | tojson }};
+
+    const ctx = document.getElementById('MonthlyChart');
+
+    new Chart(ctx, {
+        type: 'line',
+
+        data: {
+            labels: monthlyMonthLabels,
+
+            datasets: [
+                {
+                    label: 'Income',
+                    data: monthlyIncomeData,
+                    borderColor: '#22c55e',
+                    backgroundColor: 'rgba(34, 197, 94, 0.12)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#22c55e',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2
+                },
+                {
+                    label: 'Expense',
+                    data: monthlyExpenseData,
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.10)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#ef4444',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            animation: {
+                duration: 1200,
+                easing: 'easeInOutQuart'
+            },
+
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            },
+
+            plugins: {
+                legend: {
+                    position: 'top',
+
+                    labels: {
+                        color: '#cbd5e1',
+                        padding: 20,
+                        usePointStyle: true,
+
+                        font: {
+                            size: 13,
+                            weight: 'bold'
+                        }
+                    }
+                },
+
+                tooltip: {
+                    backgroundColor: '#1e293b',
+                    titleColor: '#ffffff',
+                    bodyColor: '#e2e8f0',
+                    borderColor: '#475569',
+                    borderWidth: 1,
+                    padding: 12,
+
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label + ': ₹' +
+                                Number(context.raw).toLocaleString('en-IN');
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#94a3b8'
+                    },
+
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        color: '#94a3b8',
+
+                        callback: function(value) {
+                            return '₹' +
+                                Number(value).toLocaleString('en-IN');
+                        }
+                    },
+
+                    grid: {
+                        color: 'rgba(148, 163, 184, 0.10)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

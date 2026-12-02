@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear All Data</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="edit-category-card">
+        <h2>Clear All Data?</h2>
+        <p>All your transactions will be permanently deleted.</p>
+
+        <form method="POST">
+            <button type="submit">Yes, Clear All Data</button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}">Cancel</a>
+    </div>
+</body>
+</html>

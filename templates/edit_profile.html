@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile - Finance Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <div class="edit-profile-container">
+
+        <h1>Edit Profile</h1>
+        <p class="edit-profile-subtitle">Update your personal information</p>
+
+        <form method="POST">
+
+            <label>Email Address</label>
+            <input type="email"
+                   value="{{ User[1] }}"
+                   readonly>
+
+            <label>First Name</label>
+            <input type="text"
+                   name="Firstname"
+                   value="{{ User[2] or '' }}"
+                   required>
+
+            <label>Surname</label>
+            <input type="text"
+                   name="Surname"
+                   value="{{ User[3] or '' }}"
+                   required>
+
+            <div class="edit-profile-buttons">
+
+                <button type="submit">
+                    Update Profile
+                </button>
+
+                <a href="{{ url_for('settings') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

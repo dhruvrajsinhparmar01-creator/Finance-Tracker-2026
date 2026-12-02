@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings - Finance Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <div class="settings-container">
+
+        <h1>Settings</h1>
+        <p class="settings-subtitle">
+            Manage your account and get support
+        </p>
+
+        <!-- PROFILE SETTINGS -->
+
+        <div class="settings-card" id="profile">
+
+            <div class="settings-icon">👤</div>
+
+            <div class="settings-info">
+
+                <h2>Profile Settings</h2>
+
+                <p>
+                    <strong>Full Name:</strong> {{ User[0] }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong> {{ User[1] }}
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('view_profile') }}" class="settings-btn">
+            View Profile
+            </a>
+
+        </div>
+
+
+        <!-- EDIT PROFILE -->
+
+        <div class="settings-card" id="edit-profile">
+
+            <div class="settings-icon">✏️</div>
+
+            <div class="settings-info">
+
+                <h2>Edit Profile</h2>
+
+                <p>
+                    Update your name and personal details.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('edit_profile') }}"
+               class="settings-btn">
+
+                Edit Profile
+
+            </a>
+
+        </div>
+
+
+        <!-- CUSTOMER SUPPORT -->
+
+        <div class="settings-card" id="support">
+
+            <div class="settings-icon">🤖</div>
+
+            <div class="settings-info">
+
+                <h2>Customer Support</h2>
+
+                <p>
+                    Get help with Finance Tracker using FinBot.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('chatbot') }}" class="settings-btn">
+                Chat with FinBot
+            </a>
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <div class="settings-card">
+
+            <div class="settings-icon">🚪</div>
+
+            <div class="settings-info">
+
+                <h2>Logout</h2>
+
+                <p>
+                    Securely sign out from your account.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('logout') }}"
+               class="settings-btn logout-btn"
+               onclick="return confirm('Are you sure you want to logout?');">
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <div class="settings-back">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

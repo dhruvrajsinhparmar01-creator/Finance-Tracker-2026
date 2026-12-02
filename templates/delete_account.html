@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="edit-category-card">
+
+    <h2>Delete Account</h2>
+
+    <p>Warning! This action cannot be undone.</p>
+
+    <form method="POST">
+        <input type="password"
+               name="Password"
+               placeholder="Enter Your Password"
+               required>
+
+        <button type="submit"
+                style="background: red;">
+            Permanently Delete Account
+        </button>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Cancel</a>
+
+</div>
+
+</body>
+</html>

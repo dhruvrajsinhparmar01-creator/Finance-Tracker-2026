@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category-wise Expense Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content category-report-page">
+
+    <div class="report-card">
+
+        <h1>Category-wise Expense Report</h1>
+
+        <p class="report-subtitle">
+            Your spending breakdown by category
+        </p>
+
+        <table class="report-table">
+
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Expense</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for category in Category_report %}
+                <tr>
+                    <td>{{ category[0] }}</td>
+                    <td>₹{{ category[1] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No Expense Found!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        <div class="settings-back">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

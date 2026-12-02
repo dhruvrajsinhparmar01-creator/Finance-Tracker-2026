@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - Finance Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <div class="view-profile-container">
+
+        <div class="profile-avatar">👤</div>
+
+        <h1>My Profile</h1>
+        <p class="profile-subtitle">Your account information</p>
+
+        <div class="profile-details">
+
+            <div class="profile-detail-item">
+                <label>Full Name</label>
+                <p>{{ User[0] }}</p>
+            </div>
+
+            <div class="profile-detail-item">
+                <label>Email Address</label>
+                <p>{{ User[1] }}</p>
+            </div>
+
+            <div class="profile-detail-item">
+                <label>First Name</label>
+                <p>{{ User[2] or '-' }}</p>
+            </div>
+
+            <div class="profile-detail-item">
+                <label>Surname</label>
+                <p>{{ User[3] or '-' }}</p>
+            </div>
+
+        </div>
+
+        <div class="view-profile-buttons">
+
+            <a href="{{ url_for('edit_profile') }}" class="profile-edit-btn">
+                ✏️ Edit Profile
+            </a>
+
+            <a href="{{ url_for('settings') }}" class="profile-back-btn">
+                ← Back to Settings
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

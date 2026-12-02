@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="success-overlay">
+            <div class="success-popup">
+                <div class="success-icon">✓</div>
+                <h2>Success!</h2>
+                <p>{{ message }}</p>
+                <a href="{{ url_for('dashboard') }}" class="success-button">
+                    OK
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+{% endwith %}
+<div class="sidebar">
+    <h3><span class="white">finance</span>
+        <span class="green">Tracker</span></h3><br>
+    <nav>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="{{ url_for('Transaction_history') }}">Transaction</a></li>
+            <li><a href="{{ url_for('add_transaction') }}">Add Transactions</a></li>
+            <li><a href="{{ url_for('Category_report') }}">Category- wise Report</a></li>
+            <li><a href="{{ url_for('categories') }}">Categories</a></li>
+            <li><a href="{{ url_for('monthly_report', month=Selected_Month, year=Selected_Year) }}">Monthly-Report</a></li>
+            <li><a href="{{ url_for('settings')}}">Settings</a></li>
+        </ul>
+    </nav>
+    <a href="{{url_for('logout')}}">Logout</a>
+</div>
+
+
+<div class="main-content">
+    <header>
+          <div class="header-title">
+            <h2>dashboard</h2>
+            <p>Track your income,expenses and balance</p>
+         </div>
+           <div class="header-profile">
+    <form method="GET" action="{{ url_for('dashboard') }}" class="month-year-filter">
+
+    <select name="month" onchange="this.form.submit()">
+        <option value="1" {% if Selected_Month == 1 %}selected{% endif %}>January</option>
+        <option value="2" {% if Selected_Month == 2 %}selected{% endif %}>February</option>
+        <option value="3" {% if Selected_Month == 3 %}selected{% endif %}>March</option>
+        <option value="4" {% if Selected_Month == 4 %}selected{% endif %}>April</option>
+        <option value="5" {% if Selected_Month == 5 %}selected{% endif %}>May</option>
+        <option value="6" {% if Selected_Month == 6 %}selected{% endif %}>June</option>
+        <option value="7" {% if Selected_Month == 7 %}selected{% endif %}>July</option>
+        <option value="8" {% if Selected_Month == 8 %}selected{% endif %}>August</option>
+        <option value="9" {% if Selected_Month == 9 %}selected{% endif %}>September</option>
+        <option value="10" {% if Selected_Month == 10 %}selected{% endif %}>October</option>
+        <option value="11" {% if Selected_Month == 11 %}selected{% endif %}>November</option>
+        <option value="12" {% if Selected_Month == 12 %}selected{% endif %}>December</option>
+    </select>
+
+    <select name="year" onchange="this.form.submit()">
+        {% for year in range(2020, Selected_Year + 1) %}
+            <option value="{{ year }}" {% if Selected_Year == year %}selected{% endif %}>
+                {{ year }}
+            </option>
+        {% endfor %}
+    </select>
+
+</form>
+
+    <div class="profile-dropdown">
+        <button class="profile-icon">
+            {{ Profile_Initials }}
+        </button>
+
+        <div class="profile-menu">
+            <h3>My Profile</h3>
+
+            <a href="{{ url_for('change_password') }}">
+                🔒 Change Password
+            </a>
+
+            <a href="{{ url_for('clear_all_data') }}">
+                🗑️ Clear All Data
+            </a>
+
+            <a href="{{ url_for('delete_account') }}"
+               class="delete-option">
+                ❌ Delete Account
+            </a>
+        </div>
+    </div>
+</div>
+            </header>
+            <div class="summary-cards">
+                <div class="summary-card balance">
+                    <h3>Total balance</h3>
+                    <h2>₹{{ total_balance }}</h2>
+                </div>
+                <div class="summary-card Income">
+                    <h3>Total income</h3>
+                    <h2>₹{{ total_income }}</h2>
+                </div>
+                <div class="summary-card expanse">
+                    <h3>Total expanse</h3>
+                    <h2>₹{{ total_expense }}</h2>
+                </div>
+            </div>
+            <div class="transactions">
+
+    <h2>Recent Transactions</h2>
+
+    <div class="transaction-header">
+        <span>Category</span>
+        <span>Date</span>
+        <span>Amount</span>
+    </div>
+
+    {% for transaction in Recent_Transactions %}
+
+    <div class="transaction-item">
+
+        <span class="transaction-category">
+            {{ transaction[2] }}
+        </span>
+
+        <span class="transaction-date">
+            {{ transaction[4].strftime('%d-%m-%Y') }}
+        </span>
+
+        <span class="{% if transaction[0] == 'Income' %}income-amount{% else %}expense-amount{% endif %}">
+            {% if transaction[0] == 'Income' %}+{% else %}-{% endif %}₹{{ transaction[1] }}
+        </span>
+
+    </div>
+
+    {% else %}
+
+    <p>No Transactions Found!</p>
+
+    {% endfor %}
+
+</div>
+
+          <div class="chart-section">
+
+    <h3>Expense by Category</h3>
+
+    <div class="chart-box">
+        <canvas id="ExpensePieChart"></canvas>
+    </div>
+
+</div>
+       
+        <div class="budget-summary">
+
+    <h2>Budget Summary</h2>
+
+    <div class="budget-item">
+        <span>Monthly Budget:</span>
+        <strong>₹{{ Monthly_Budget }}</strong>
+    </div>
+
+    <div class="budget-item">
+        <span>Amount Spent:</span>
+        <strong>₹{{ Amount_Spent }}</strong>
+    </div>
+
+    <div class="budget-item">
+        <span>Remaining Budget:</span>
+        <strong>₹{{ Remaining_Budget }}</strong>
+    </div>
+
+    <div class="budget-progress">
+        <div class="progress-bar"
+             style="width: {{ Budget_Percentage }}%;">
+        </div>
+
+    </div>
+
+    <p>{{ "%.1f"|format(Budget_Percentage) }}% Budget Used</p>
+
+    {% if Remaining_Budget < 0 %}
+        <h3 style="color: red;">⚠️ Budget Exceeded!</h3>
+    {% elif Budget_Percentage >= 80 %}
+        <h3 style="color: orange;">⚠️ Budget Almost Finished!</h3>
+    {% endif %}
+
+    <div class="budget-action">
+    <a href="{{ url_for('set_budget') }}" class="set-budget-btn">
+        + Set Monthly Budget
+    </a>
+    
+
+</div>
+</div>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const Category_Labels = {{ Category_Labels | tojson }};
+const Category_Amounts = {{ Category_Amounts | tojson }};
+
+const ctx = document.getElementById('ExpensePieChart');
+
+new Chart(ctx, {
+    type: 'pie',
+
+    data: {
+        labels: Category_Labels,
+
+        datasets: [{
+            label: 'Expense',
+            data: Category_Amounts
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+</script>
+</body>
+</html>

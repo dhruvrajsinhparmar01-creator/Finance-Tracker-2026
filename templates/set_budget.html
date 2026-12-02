@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set Monthly Budget</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <div class="edit-category-card">
+
+            <h1>Set Monthly Budget</h1>
+
+            <form method="POST">
+
+                <label>Monthly Budget Amount</label>
+
+                <input
+                    type="number"
+                    name="Monthly_Budget"
+                    placeholder="Enter Your Budget"
+                    value="{{ Budget[0] if Budget else '' }}"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit">Save Budget</button>
+
+            </form>
+
+        </div>
+         <div class="settings-back">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+
+    </div>
+
+</body>
+</html>
